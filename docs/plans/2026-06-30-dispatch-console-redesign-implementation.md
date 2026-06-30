@@ -324,6 +324,10 @@ This is the centerpiece of the redesign — read it through fully before editing
 **Files:**
 - Modify: `docs/index.html` (`.hero*` CSS, hero markup, demo-loop `<script>`)
 
+**Step 0: Fix `.hero` padding-top to match the new nav height**
+
+Task 4 changed `nav` from `height: 52px` to `height: 48px` but didn't touch `.hero { padding-top: 52px; ... }`, leaving a 4px mismatch under the fixed header (flagged by Task 4's implementer and reviewer, deliberately deferred here since Task 5 already rewrites hero CSS). Change `.hero`'s `padding-top: 52px;` to `padding-top: 48px;`.
+
 **Step 1: Rewrite hero copy and headline CSS**
 
 Update `.hero-headline` font to mono and tighten further:
