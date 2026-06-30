@@ -89,13 +89,14 @@ nav {
 .hero {
   min-height: 100svh;
   display: grid; grid-template-columns: 1fr 1fr;
-  padding-top: 52px; align-items: stretch;
+  padding-top: 48px; align-items: stretch;
 }
 .hero-left {
   padding: 8vh 4vw 8vh 6vw;
   display: flex; flex-direction: column; justify-content: center;
 }
 .hero-eyebrow {
+  font-family: var(--mono);
   display: flex; align-items: center; gap: 7px;
   font-size: 0.72rem; color: var(--ink-dim); margin-bottom: 24px;
   opacity: 0; animation: fadeUp 0.6s cubic-bezier(0.16,1,0.3,1) 0.1s forwards;
@@ -110,9 +111,10 @@ nav {
   50%      { box-shadow: 0 0 0 6px rgba(40,205,65,0); }
 }
 .hero-headline {
-  font-size: clamp(3rem, 5.5vw, 5.5rem);
-  font-weight: 300;
-  letter-spacing: -2.5px; line-height: 1.0;
+  font-family: var(--mono);
+  font-size: clamp(2.4rem, 5vw, 4.6rem);
+  font-weight: 700;
+  letter-spacing: -1px; line-height: 1.05;
   margin-bottom: 24px;
   opacity: 0; animation: fadeUp 0.75s cubic-bezier(0.16,1,0.3,1) 0.18s forwards;
 }
@@ -161,58 +163,20 @@ nav {
   display: flex; align-items: center; justify-content: center;
   opacity: 0; animation: fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) 0.24s forwards;
 }
-.hero-card {
-  width: 100%; max-width: clamp(280px, 36vw, 460px); border-radius: 16px;
-  background: var(--mk-card); overflow: hidden; display: flex; flex-direction: column;
-  box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset, 0 20px 60px rgba(0,0,0,0.12), 0 4px 16px rgba(0,0,0,0.06);
-  transition: background 0.3s;
-}
+.log-panel { width: 100%; max-width: clamp(280px, 36vw, 480px); display: flex; flex-direction: column; height: 360px; }
+.log-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 0.7rem; letter-spacing: 1px; color: var(--ink-dim); flex-shrink: 0; }
+.log-live { display: flex; align-items: center; gap: 6px; color: var(--phosphor); }
+.log-body { flex: 1; overflow: hidden; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; font-family: var(--mono); font-size: 0.78rem; }
+.log-line { display: flex; gap: 8px; opacity: 0; animation: logIn 0.4s ease forwards; }
+.log-line .ts { color: var(--ink-dim); flex-shrink: 0; }
+.log-line .who { flex-shrink: 0; font-weight: 700; }
+.log-line .who.amber { color: var(--amber); }
+.log-line .who.green { color: var(--phosphor); }
+.log-cursor { display: inline-block; width: 7px; height: 14px; background: var(--phosphor); animation: blink 1s step-end infinite; }
+@keyframes logIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes blink { 50% { opacity: 0; } }
 
-/* macOS mockup */
-.mb-strip {
-  height: 27px; background: var(--mk-strip); border-bottom: 1px solid var(--mk-strip-bd);
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 12px; user-select: none; flex-shrink: 0; transition: background 0.3s;
-}
-.mb-left { display: flex; gap: 12px; }
-.mb-left span { font-size: 0.69rem; color: var(--mk-txt-dim); transition: color 0.3s; }
-.mb-left span:first-child { font-weight: 600; color: var(--mk-txt); }
-.mb-right { display: flex; gap: 12px; align-items: center; }
-.mb-time { font-size: 0.67rem; color: var(--mk-txt-dim); transition: color 0.3s; }
-.mb-icon {
-  display: flex; align-items: center; gap: 4px;
-  background: var(--mk-icon-bg); border: 1px solid var(--mk-icon-bd);
-  border-radius: 4px; padding: 2px 7px; font-size: 0.65rem; font-weight: 500; color: var(--mk-icon-col);
-  transition: background 0.3s, color 0.3s, border-color 0.3s;
-}
-.mb-pulse { width: 5px; height: 5px; border-radius: 50%; background: var(--amber); flex-shrink: 0; animation: mbpulse 2s ease-in-out infinite; }
-@keyframes mbpulse {
-  0%,100% { opacity:1; box-shadow: 0 0 0 0 rgba(255,149,0,0.4); }
-  50%      { opacity:0.6; box-shadow: 0 0 0 3px rgba(255,149,0,0); }
-}
-.mb-desktop {
-  flex: 1; min-height: 300px; background: var(--mk-desktop);
-  display: flex; justify-content: flex-end; align-items: flex-start;
-  position: relative; transition: background 0.3s;
-}
-.mb-desktop::before {
-  content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse at 25% 65%, rgba(41,97,180,0.07) 0%, transparent 60%),
-              radial-gradient(ellipse at 80% 20%, rgba(100,60,160,0.05) 0%, transparent 50%);
-}
-.mb-dropdown {
-  width: 248px; z-index: 1; background: var(--mk-dd);
-  border-left: 1px solid var(--mk-sep); border-bottom: 1px solid var(--mk-sep);
-  border-bottom-left-radius: 12px; box-shadow: var(--mk-dd-sh); overflow: hidden;
-  transition: background 0.3s, box-shadow 0.3s;
-}
-.dd-top { padding: 9px 13px 8px; border-bottom: 1px solid var(--mk-div); }
-.dd-top-title { font-size: 0.77rem; font-weight: 600; color: var(--mk-name); transition: color 0.3s; }
-.dd-top-sub   { font-size: 0.65rem; color: var(--mk-state); margin-top: 1px; transition: color 0.3s; }
-.dd-group { padding: 4px 0; border-bottom: 1px solid var(--mk-div); }
-.dd-group-label { padding: 5px 13px 3px; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.7px; color: var(--mk-lbl); transition: color 0.3s; }
-.dd-row { display: flex; align-items: center; gap: 8px; padding: 5px 13px; transition: background 0.25s; }
-.dd-row.hi { background: var(--mk-hi); }
+/* Shared with Features section's .mini-dropdown mockup (Task 7) */
 .dd-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; transition: background 0.3s; }
 .dd-dot.w { background: var(--amber); box-shadow: 0 0 0 2px rgba(255,149,0,0.18); }
 .dd-dot.a { background: var(--phosphor); }
@@ -221,9 +185,6 @@ nav {
 .dd-state { font-size: 0.64rem; color: var(--mk-state); transition: color 0.3s; }
 .dd-state.w { color: var(--amber); }
 .dd-tag { font-size: 0.58rem; font-weight: 600; color: var(--mk-tag-col); background: var(--mk-tag-bg); border-radius: 3px; padding: 1px 5px; transition: background 0.3s, color 0.3s; }
-.dd-log { display: flex; gap: 6px; padding: 3px 13px; font-size: 0.65rem; color: var(--mk-txt-faint); transition: color 0.3s; }
-.dd-log .who { flex-shrink: 0; }
-.dd-log .who.w { color: var(--amber); opacity: 0.75; }
 .dd-action { padding: 5px 13px; font-size: 0.73rem; color: var(--mk-act); cursor: default; transition: background 0.1s, color 0.3s; }
 .dd-action:hover { background: var(--mk-hover); }
 
@@ -427,8 +388,6 @@ footer { border-top: 1px solid var(--line); padding: 4vh 14vw; display: flex; ju
   .hero { grid-template-columns: minmax(0, 1fr); min-height: auto; }
   .hero-left { padding: 8vh 6vw 5vh; min-width: 0; overflow: hidden; }
   .hero-right { padding: 0 6vw 8vh; justify-content: center; }
-  .hero-card { max-width: 100%; }
-  .mb-desktop { min-height: 220px; }
   .hero-sub { max-width: 90vw; }
   nav { padding: 0 5vw; }
   .nav-links { display: none; }
@@ -469,8 +428,8 @@ footer { border-top: 1px solid var(--line); padding: 4vh 14vw; display: flex; ju
 <!-- HERO -->
 <section class="hero">
   <div class="hero-left">
-    <p class="hero-eyebrow"><span class="eyebrow-dot"></span> agent-agnostic &nbsp;·&nbsp; on-device &nbsp;·&nbsp; open source</p>
-    <h1 class="hero-headline">One voice.<br>Every agent.</h1>
+    <p class="hero-eyebrow"><span class="eyebrow-dot"></span> AGENT-AGNOSTIC &nbsp;·&nbsp; ON-DEVICE &nbsp;·&nbsp; OPEN SOURCE</p>
+    <h1 class="hero-headline">All channels.<br>One voice.</h1>
     <p class="hero-sub">Callout runs silently while your AI agents work. It speaks up when they need a decision. You reply out loud, from anywhere.</p>
 
     <div class="install">
@@ -489,50 +448,12 @@ footer { border-top: 1px solid var(--line); padding: 4vh 14vw; display: flex; ju
   </div>
 
   <div class="hero-right">
-    <div class="hero-card">
-      <div class="mb-strip">
-        <div class="mb-left">
-          <span>&#63743;</span><span>File</span><span>Edit</span><span>View</span>
-        </div>
-        <div class="mb-right">
-          <span class="mb-time">Sat 28 Jun &nbsp;11:42</span>
-          <div class="mb-icon">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M9 13C11.21 13 13 11.21 13 9S11.21 5 9 5 5 6.79 5 9 6.79 13 9 13M9 15C6.33 15 1 16.34 1 19V21H17V19C17 16.34 11.67 15 9 15M16.76 5.36L15.35 6.78C16.37 7.5 17 8.67 17 10S16.37 12.5 15.35 13.22L16.76 14.64C18.18 13.61 19 12.05 19 10S18.18 6.39 16.76 5.36M20.07 2L18.66 3.41C20.64 4.92 22 7.31 22 10S20.64 15.08 18.66 16.59L20.07 18C22.47 16.18 24 13.27 24 10S22.47 3.82 20.07 2Z"/></svg>
-            <div class="mb-pulse"></div>
-          </div>
-        </div>
+    <div class="log-panel panel">
+      <div class="log-head">
+        <span class="log-title">CHANNEL LOG</span>
+        <span class="log-live"><span class="nav-led"></span> LIVE</span>
       </div>
-      <div class="mb-desktop">
-        <div class="mb-dropdown">
-          <div class="dd-top">
-            <div class="dd-top-title">Callout</div>
-            <div class="dd-top-sub" id="ddSub">2 agents · 1 waiting for you</div>
-          </div>
-          <div class="dd-group">
-            <div class="dd-group-label">Agents</div>
-            <div class="dd-row hi" id="agent0">
-              <div class="dd-dot w"></div>
-              <div class="dd-info"><div class="dd-name">auth-refactor</div><div class="dd-state w">waiting for response</div></div>
-              <span class="dd-tag">ASK</span>
-            </div>
-            <div class="dd-row" id="agent1">
-              <div class="dd-dot a"></div>
-              <div class="dd-info"><div class="dd-name">test-runner</div><div class="dd-state">running integration tests</div></div>
-              <span class="dd-tag" style="visibility:hidden">ASK</span>
-            </div>
-          </div>
-          <div class="dd-group">
-            <div class="dd-group-label">Recent</div>
-            <div class="dd-log"><span class="who w">auth-refactor</span><span>"Should I delete generated files?"</span></div>
-            <div class="dd-log"><span class="who">test-runner</span><span>Build finished, 3 tests failed</span></div>
-            <div class="dd-log"><span class="who">test-runner</span><span>Starting integration tests</span></div>
-          </div>
-          <div class="dd-group" style="border-bottom:none">
-            <div class="dd-action">Settings&hellip;</div>
-            <div class="dd-action">Quit Callout</div>
-          </div>
-        </div>
-      </div>
+      <div class="log-body" id="logBody"></div>
     </div>
   </div>
 </section>
@@ -744,28 +665,32 @@ if (steps.length && window.innerWidth > 820) {
   steps.forEach(s => s.classList.add('active'));
 }
 
-// Demo loop
-const states = [
-  { sub:'2 agents · 1 waiting for you', a0:{dot:'w',name:'auth-refactor',state:'waiting for response',sc:'w',tag:true,hi:true},   a1:{dot:'a',name:'test-runner',state:'running integration tests',sc:'',tag:false,hi:false} },
-  { sub:'2 agents · all running',        a0:{dot:'a',name:'auth-refactor',state:'continuing refactor',sc:'',tag:false,hi:false},  a1:{dot:'a',name:'test-runner',state:'all tests passed',sc:'',tag:false,hi:false} },
-  { sub:'2 agents · 1 waiting for you', a0:{dot:'a',name:'auth-refactor',state:'rewriting auth module',sc:'',tag:false,hi:false}, a1:{dot:'w',name:'test-runner',state:'waiting for response',sc:'w',tag:true,hi:true} },
+// Channel log
+const LOG_LINES = [
+  { who: 'AUTH-REFACTOR', cls: 'amber', text: 'should I delete the generated files?' },
+  { who: 'TEST-RUNNER',   cls: 'green', text: 'starting integration tests' },
+  { who: 'YOU',           cls: 'green', text: '"keep them"' },
+  { who: 'TEST-RUNNER',   cls: 'green', text: 'build finished, 3 tests failed' },
+  { who: 'AUTH-REFACTOR', cls: 'green', text: 'continuing refactor' },
+  { who: 'DOC-WRITER',    cls: 'amber', text: 'generate API docs from this branch?' },
 ];
-function setAgent(el, s) {
-  el.className = 'dd-row' + (s.hi ? ' hi' : '');
-  el.querySelector('.dd-dot').className = 'dd-dot ' + s.dot;
-  el.querySelector('.dd-name').textContent = s.name;
-  const st = el.querySelector('.dd-state'); st.textContent = s.state; st.className = 'dd-state' + (s.sc ? ' '+s.sc : '');
-  el.querySelector('.dd-tag').style.visibility = s.tag ? 'visible' : 'hidden';
+const logBody = document.getElementById('logBody');
+let logIdx = 0;
+function pushLogLine() {
+  const entry = LOG_LINES[logIdx % LOG_LINES.length];
+  logIdx++;
+  const line = document.createElement('div');
+  line.className = 'log-line';
+  const time = new Date(0, 0, 0, 0, 0, logIdx * 7).toTimeString().slice(0, 5);
+  line.innerHTML = `<span class="ts">${time}</span><span class="who ${entry.cls}">${entry.who}</span><span>${entry.text}</span>`;
+  logBody.appendChild(line);
+  while (logBody.children.length > 6) logBody.removeChild(logBody.firstChild);
 }
-let idx = 0;
-setInterval(() => {
-  idx = (idx + 1) % states.length;
-  const s = states[idx];
-  document.getElementById('ddSub').textContent = s.sub;
-  setAgent(document.getElementById('agent0'), s.a0);
-  setAgent(document.getElementById('agent1'), s.a1);
-  document.querySelector('.mb-pulse').style.background = (s.a0.dot==='w'||s.a1.dot==='w') ? 'var(--amber)' : 'var(--phosphor)';
-}, 4000);
+for (let i = 0; i < 5; i++) pushLogLine();
+const cursor = document.createElement('span');
+cursor.className = 'log-cursor';
+logBody.appendChild(cursor);
+setInterval(() => { cursor.remove(); pushLogLine(); logBody.appendChild(cursor); }, 2800);
 </script>
 </body>
 </html>
