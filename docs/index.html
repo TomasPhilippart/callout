@@ -43,10 +43,15 @@
 
 html { scroll-behavior: smooth; }
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  font-family: var(--sans);
   background: var(--console); color: var(--ink);
   line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
-  transition: background 0.3s, color 0.3s;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 3px;
 }
 
 /* ── ANIMATIONS ── */
@@ -147,10 +152,10 @@ nav {
   display: flex; gap: 10px; margin-top: 28px; flex-wrap: wrap;
   opacity: 0; animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) 0.52s forwards;
 }
-.btn { font-size: 0.87rem; font-weight: 500; text-decoration: none; padding: 10px 22px; border-radius: 980px; transition: opacity 0.15s; }
-.btn:hover { opacity: 0.78; }
-.btn-fill  { background: var(--phosphor); color: #fff; }
-.btn-ghost { color: var(--ink); border: 1px solid var(--line); }
+.btn { font-family: var(--mono); font-size: 0.85rem; font-weight: 500; text-decoration: none; padding: 10px 22px; border-radius: 3px; border: 1px solid var(--line); transition: opacity 0.15s, border-color 0.15s; }
+.btn:hover { opacity: 0.85; border-color: var(--phosphor); }
+.btn-fill  { background: var(--phosphor); color: var(--console); border-color: var(--phosphor); font-weight: 700; }
+.btn-ghost { color: var(--ink); }
 
 /* Right column */
 .hero-right {
@@ -227,8 +232,8 @@ nav {
 /* ── SHARED ── */
 .inner { padding: 0 14vw; }
 code {
-  font-family: "SF Mono", ui-monospace, monospace; font-size: 0.8em;
-  background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px;
+  font-family: var(--mono); font-size: 0.8em;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 1px 5px;
 }
 
 /* ── HOW IT WORKS ── */
