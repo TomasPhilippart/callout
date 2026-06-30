@@ -290,12 +290,21 @@ Replace the `<nav>...</nav>` block with:
 </nav>
 ```
 
-(Dropped the bird/agent SVG icon in favor of the LED dot — keep `.nav-links a`, `.nav-right`, `.nav-gh` CSS rules as-is, they already reference the now-rebased tokens from Task 2.)
+(Dropped the bird/agent SVG icon in favor of the LED dot — keep `.nav-links a` and `.nav-right` CSS rules as-is, they already reference the now-rebased tokens from Task 2.)
+
+**Step 2b: Flatten `.nav-gh`'s pill shape**
+
+Tasks 2 and 3 left `.nav-gh { border-radius: 980px; ... }` untouched as out-of-scope (correctly, per their own file lists), but the design doc's layout language is explicit: "no rounded pills... throughout." `.nav-gh` is the last `980px` radius anywhere in the stylesheet — flatten it now that nav is in scope:
+
+```css
+.nav-gh { font-size: 0.82rem; color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-radius: 3px; padding: 5px 16px; font-family: var(--mono); transition: border-color 0.15s; }
+.nav-gh:hover { border-color: var(--phosphor); }
+```
 
 **Step 3: Verify**
 
-Run: `grep -n "data-theme\|nav-icon" docs/index.html`
-Expected: no output.
+Run: `grep -n "data-theme\|nav-icon\|980px" docs/index.html`
+Expected: no output (this also closes out the `.nav-gh`/`980px` deferral noted by Task 3's reviewers).
 
 Open in browser: nav should be a flat dark bar with a pulsing green dot, monospace "CALLOUT" wordmark, hairline bottom border (no blur).
 
