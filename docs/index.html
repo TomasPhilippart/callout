@@ -142,9 +142,9 @@ nav {
 .install-label { font-size: 0.72rem; color: var(--ink-dim); font-weight: 500; margin-bottom: 10px; }
 .install-row {
   display: flex; align-items: center;
-  background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
   overflow: hidden; transition: border-color 0.15s;
 }
+.install-row::before { content: '$ '; font-family: var(--mono); color: var(--phosphor); padding-left: 16px; user-select: none; }
 .install-row:focus-within { border-color: var(--ink-dim); }
 .install-row code {
   font-family: "SF Mono", ui-monospace, monospace;
@@ -435,7 +435,7 @@ footer { border-top: 1px solid var(--line); padding: 4vh 14vw; display: flex; ju
 
     <div class="install">
       <p class="install-label">Quick install</p>
-      <div class="install-row">
+      <div class="install-row panel">
         <code id="cmdText">curl -fsSL https://raw.githubusercontent.com/TomasPhilippart/callout/main/install.sh | sh</code>
         <button class="copy-btn" id="copyBtn">Copy</button>
       </div>
