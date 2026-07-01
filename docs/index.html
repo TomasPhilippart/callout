@@ -341,9 +341,8 @@ code {
 .cta-install {
   display: flex; justify-content: center; align-items: center;
   overflow: hidden; width: clamp(340px, 52vw, 680px); margin: 0 auto 14px;
-  font-family: var(--mono);
 }
-.cta-install::before { content: '$ '; color: var(--phosphor); padding-left: 16px; user-select: none; }
+.cta-install::before { content: '$ '; font-family: var(--mono); color: var(--phosphor); padding-left: 16px; user-select: none; }
 .cta-install code {
   font-family: "SF Mono", ui-monospace, monospace;
   font-size: 0.77rem; color: var(--ink); padding: 13px 16px; flex: 1;
