@@ -210,15 +210,14 @@ code {
 }
 .step:last-child { border-bottom: 1px solid var(--line); }
 .step.active { opacity: 1; transform: translateX(0); }
-.step-num   { font-size: 0.73rem; font-weight: 600; color: var(--ink-dim); margin-bottom: 8px; }
+.step-num   { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--phosphor); margin-bottom: 8px; letter-spacing: 1px; }
 .step-title { font-size: 0.97rem; font-weight: 600; margin-bottom: 6px; }
 .step-body  { font-size: 0.87rem; color: var(--ink-dim); line-height: 1.74; }
 .step-quote { margin-top: 14px; padding: 12px 16px; background: var(--panel); border-radius: 8px; font-size: 0.82rem; color: var(--ink-dim); font-style: italic; border-left: 2px solid var(--phosphor); }
 
 /* Step mini visuals */
 .step-visual {
-  margin-top: 18px; background: var(--panel); border: 1px solid var(--line);
-  border-radius: 10px; padding: 14px 16px; font-size: 0.78rem;
+  margin-top: 18px; padding: 14px 16px; font-size: 0.78rem;
 }
 .sv-row { display: flex; align-items: center; gap: 8px; color: var(--ink-dim); margin-bottom: 6px; }
 .sv-row:last-child { margin-bottom: 0; }
@@ -469,19 +468,19 @@ footer { border-top: 1px solid var(--line); padding: 4vh 14vw; display: flex; ju
       </div>
       <div class="steps-right" id="stepsRight">
         <div class="step" data-step="0">
-          <p class="step-num">01</p>
+          <p class="step-num">CH.01</p>
           <p class="step-title">Your agent hits a decision point</p>
           <p class="step-body">Instead of printing to a terminal or opening a dialog, it sends one request to Callout and waits. That's the whole integration.</p>
-          <div class="step-visual">
+          <div class="step-visual panel">
             <div class="sv-row"><span class="sv-tag waiting">BLOCKED</span><span style="color:var(--ink)">auth-refactor</span><span>is waiting for you</span></div>
             <div class="sv-row"><span class="sv-tag active">RUNNING</span><span style="color:var(--ink)">test-runner</span><span>continues in the background</span></div>
           </div>
         </div>
         <div class="step" data-step="1">
-          <p class="step-num">02</p>
+          <p class="step-num">CH.02</p>
           <p class="step-title">Callout speaks up</p>
           <p class="step-body">It says the agent's name, then the question, then the options. You always know who's asking, even with three agents running at once.</p>
-          <div class="step-visual">
+          <div class="step-visual panel">
             <div class="sv-bubble">"auth-refactor asks: Should I delete the generated files?<br>A: Yes. &nbsp;B: No, keep them."</div>
             <div class="sv-wave">
               <div class="sv-wb" style="height:6px"></div><div class="sv-wb" style="height:14px"></div>
@@ -492,10 +491,10 @@ footer { border-top: 1px solid var(--line); padding: 4vh 14vw; display: flex; ju
           </div>
         </div>
         <div class="step" data-step="2">
-          <p class="step-num">03</p>
+          <p class="step-num">CH.03</p>
           <p class="step-title">You answer from wherever you are</p>
           <p class="step-body">Hold the hotkey, say "B" or "keep them", release. You don't need to look at the screen. Say it from across the room if you want.</p>
-          <div class="step-visual">
+          <div class="step-visual panel">
             <div class="ptt-mini">
               <div class="ptt-mini-key">⌥ Option</div>
               <div class="ptt-mini-wave">
@@ -508,10 +507,10 @@ footer { border-top: 1px solid var(--line); padding: 4vh 14vw; display: flex; ju
           </div>
         </div>
         <div class="step" data-step="3">
-          <p class="step-num">04</p>
+          <p class="step-num">CH.04</p>
           <p class="step-title">The agent gets the answer and moves on</p>
           <p class="step-body">The request resolves with your reply. No polling, no callback URL, no window to switch to. The agent just continues from where it was waiting.</p>
-          <div class="step-visual">
+          <div class="step-visual panel">
             <div class="sv-row"><span class="sv-tag active">RUNNING</span><span style="color:var(--ink)">auth-refactor</span><span>answered: "keep them"</span></div>
             <div class="sv-row"><span class="sv-tag active">RUNNING</span><span style="color:var(--ink)">test-runner</span><span>still running</span></div>
           </div>
