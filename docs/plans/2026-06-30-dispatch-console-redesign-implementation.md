@@ -705,6 +705,23 @@ Check whether any rule inside that block still references a token or class remov
 Run: `grep -n "hero-card\|mb-desktop" docs/index.html`
 Expected: no output (if any remain inside the media query, rename to `.log-panel` or delete the now-irrelevant rule).
 
+**Step 1b: Reconcile `.dive-card`/`.dive-grid` mobile overrides (flagged by Task 7's reviewers)**
+
+The `@media (max-width: 820px)` block still has, from before the redesign:
+```css
+.dive-grid { grid-template-columns: 1fr; gap: 16px; background: transparent; border: none; border-radius: 0; }
+.dive-card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+```
+Task 7 flattened `.dive-grid`/`.dive-card` to use the shared `.panel` class (`border-radius: 3px`, `border: 1px solid var(--line)`), but didn't touch this mobile block since it was out of that task's scope. Two problems here now: (1) `.dive-grid`'s `background: transparent; border: none; border-radius: 0` are dead no-ops (the desktop base rule no longer sets those properties, so overriding them to their defaults does nothing); (2) `.dive-card`'s `border-radius: 12px` conflicts with `.panel`'s `3px`, producing rounded corners on mobile but sharp corners on desktop — inconsistent with the "sharp equipment-housing corners throughout" design language.
+
+Replace both rules with:
+```css
+.dive-grid { grid-template-columns: 1fr; gap: 16px; }
+```
+(Drop the `.dive-card` mobile rule entirely — `.panel`'s `border-radius: 3px`/`border: 1px solid var(--line)` already apply at every viewport width, no mobile override needed.)
+
+Verify: `grep -n "border-radius: 12px" docs/index.html` should return no output.
+
 **Step 2: Verify**
 
 Open in browser devtools, set viewport to 375×667 (iPhone SE) and 820×1180. Confirm: nav wordmark and GitHub link don't overlap, hero stacks headline above the channel-log panel, log panel doesn't overflow horizontally, step/feature panels stack to one column, footer wraps without overlapping text.
