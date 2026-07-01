@@ -482,7 +482,9 @@ git commit -m "feat(website): restyle how-it-works steps as channel codes"
 ### Task 7: Features — equipment-module panels
 
 **Files:**
-- Modify: `docs/index.html` (`.dive-grid`/`.dive-card` CSS)
+- Modify: `docs/index.html` (`.dive-grid`/`.dive-card` CSS, third feature card's mockup markup+CSS)
+
+**Scope note (amendment):** Task 5's cleanup deliberately kept `.dd-dot`/`.dd-info`/`.dd-name`/`.dd-state`/`.dd-tag`/`.dd-action` and left their `--mk-*` references broken because the third feature card ("Know exactly who's asking") still uses a `.mini-dropdown` mockup built from those classes, styled to look like a macOS status-bar dropdown (rounded 11px corners, drop shadow, fake "Settings…/Quit Callout" menu rows). That's exactly the kind of floating-chrome mockup this redesign replaced in the hero (Task 5) — leaving it as-is and just patching its colors would still look like a re-skinned macOS menu, not a console panel. This amendment replaces Steps 3+ below to rebuild that mockup as a small console-style agent list instead of just recoloring it.
 
 **Step 1: Flatten the grid to bordered panels**
 
@@ -511,11 +513,60 @@ Add the `panel` class to each of the three `.dive-card` elements in markup (`cla
 
 (No markup change needed — `::before` adds the LED automatically to all three.)
 
-**Step 3: Verify**
+**Step 3: Replace the third card's `.mini-dropdown` mockup with a console agent-list panel**
 
-Open in browser: three feature panels with sharp borders, each label prefixed by a small glowing green dot, hover brightens the border.
+Delete the entire `.mini-dropdown` markup block (the `.mini-dd-top`/`.mini-dd-title`/`.mini-dd-sub`/`.mini-group`/`.mini-group-label` wrapper and the two "Settings…"/"Quit Callout" `.dd-action` rows inside it) and replace with:
 
-**Step 4: Commit**
+```html
+<div class="agent-panel panel">
+  <div class="agent-panel-head">AGENTS · 3</div>
+  <div class="agent-row hi">
+    <span class="dd-dot w"></span>
+    <div class="dd-info"><div class="dd-name">auth-refactor</div><div class="dd-state w">waiting for response</div></div>
+    <span class="dd-tag">ASK</span>
+  </div>
+  <div class="agent-row">
+    <span class="dd-dot a"></span>
+    <div class="dd-info"><div class="dd-name">test-runner</div><div class="dd-state">running integration tests</div></div>
+  </div>
+  <div class="agent-row">
+    <span class="dd-dot a"></span>
+    <div class="dd-info"><div class="dd-name">doc-writer</div><div class="dd-state">generating API docs</div></div>
+  </div>
+</div>
+```
+
+(Keeps the existing `.dd-dot`/`.dd-info`/`.dd-name`/`.dd-state`/`.dd-tag` classes and their `w`/`a` modifiers verbatim — only the outer chrome and the fake menu rows are gone.)
+
+Replace the `.mini-dropdown`/`.mini-dd-*`/`.mini-group*`/`.mini-row*` CSS block entirely with:
+
+```css
+.agent-panel { width: 100%; padding: 4px 0; }
+.agent-panel-head { padding: 8px 13px; font-family: var(--mono); font-size: 0.65rem; letter-spacing: 1px; color: var(--ink-dim); border-bottom: 1px solid var(--line); }
+.agent-row { display: flex; align-items: center; gap: 8px; padding: 8px 13px; border-bottom: 1px solid var(--line); }
+.agent-row:last-child { border-bottom: none; }
+.agent-row.hi { background: rgba(255,176,0,0.06); }
+```
+
+Update the now-real (no longer `--mk-*`) values for the classes this markup still uses:
+
+```css
+.dd-name  { font-size: 0.73rem; font-weight: 500; color: var(--ink); }
+.dd-state { font-size: 0.64rem; color: var(--ink-dim); }
+.dd-state.w { color: var(--amber); }
+.dd-tag { font-size: 0.58rem; font-weight: 600; color: var(--amber); background: rgba(255,176,0,0.12); border-radius: 3px; padding: 1px 5px; }
+```
+
+(Drop the `transition` properties from these — they existed for the old theme-toggle crossfade, which is gone. Drop `.dd-action` and `.dd-action:hover` entirely — nothing uses them anymore now the fake menu rows are gone; confirm with grep before deleting.)
+
+**Step 4: Verify**
+
+Run: `grep -n "mini-dropdown\|mini-dd\|mini-group\|mini-row\|dd-action\|mk-" docs/index.html`
+Expected: no output (all mini-dropdown remnants and every `--mk-*` reference gone — this was the last consumer of `--mk-*` tokens in the file).
+
+Open in browser: third feature card shows a flat panel titled "AGENTS · 3" with three rows (dot, name, state, and an amber "ASK" tag on the first/highlighted row), sharp corners matching the other two cards, no drop shadow, no rounded macOS-style chrome.
+
+**Step 5: Commit**
 
 ```bash
 git add docs/index.html
