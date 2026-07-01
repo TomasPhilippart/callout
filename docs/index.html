@@ -340,9 +340,10 @@ code {
 .cta-section .section-sub { margin: 0 auto 40px; max-width: clamp(300px, 48vw, 580px); text-align: center; }
 .cta-install {
   display: flex; justify-content: center; align-items: center;
-  background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
   overflow: hidden; width: clamp(340px, 52vw, 680px); margin: 0 auto 14px;
+  font-family: var(--mono);
 }
+.cta-install::before { content: '$ '; color: var(--phosphor); padding-left: 16px; user-select: none; }
 .cta-install code {
   font-family: "SF Mono", ui-monospace, monospace;
   font-size: 0.77rem; color: var(--ink); padding: 13px 16px; flex: 1;
@@ -589,7 +590,7 @@ footer { border-top: 1px solid var(--line); padding: 4vh 14vw; display: flex; ju
   <div class="inner">
     <h2 class="section-title reveal">Get started in seconds.</h2>
     <p class="section-sub reveal d1">Install Callout, connect your first agent, and answer your first question. All in under a minute.</p>
-    <div class="cta-install reveal d2">
+    <div class="cta-install panel reveal d2">
       <code>curl -fsSL https://raw.githubusercontent.com/TomasPhilippart/callout/main/install.sh | sh</code>
       <button class="copy-btn" id="copyBtn2">Copy</button>
     </div>
