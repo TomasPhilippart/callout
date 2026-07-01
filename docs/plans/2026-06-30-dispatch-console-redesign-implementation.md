@@ -735,6 +735,53 @@ git commit -m "fix(website): responsive fixes for console redesign on narrow vie
 
 ---
 
+### Task 14: Restyle hero `.install-row` to match the CTA terminal-prompt treatment
+
+**Why this exists:** Task 8 restyled the CTA section's install-command row (`.cta-install`) as a terminal prompt (`$` prefix, `.panel` sharp corners). Task 8's code-quality reviewer flagged that the hero's install-command row (`.install-row` — the page's *primary* install CTA, seen before the CTA section) was never revisited by any task in this plan, so it still has the old rounded `10px` corners and no `$` prompt — now visually inconsistent with the row that was just redesigned. This task closes that gap. It also applies the lesson learned in Task 8's font-cascade bug (`font-family` on the container leaking into the Copy button via `inherit`) — scope the mono font to the `::before` prompt glyph only, not the row.
+
+**Files:**
+- Modify: `docs/index.html` (`.install-row` CSS, hero markup)
+
+**Step 1: Apply the same terminal-prompt treatment as Task 8**
+
+Current `.install-row` rule:
+```css
+.install-row {
+  display: flex; align-items: center;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  overflow: hidden; transition: border-color 0.15s;
+}
+```
+
+Replace with:
+```css
+.install-row {
+  display: flex; align-items: center;
+  overflow: hidden; transition: border-color 0.15s;
+}
+.install-row::before { content: '$ '; font-family: var(--mono); color: var(--phosphor); padding-left: 16px; user-select: none; }
+```
+
+Add `panel` to the `.install-row` markup element (`class="install-row panel"`), keeping `:focus-within` behavior intact — `.install-row:focus-within { border-color: var(--ink-dim); }` already exists and only sets `border-color`, which still applies fine on top of `.panel`'s border.
+
+**Step 2: Verify**
+
+Run: `grep -n "border-radius: 10px" docs/index.html`
+Expected: no output (this was the last `10px` radius left over from the pre-redesign rounded look).
+
+Run: `grep -n "font-family: inherit" docs/index.html` — confirm `.copy-btn`'s `font-family: inherit` rule still exists (it should, untouched), then manually confirm neither `.install-row` nor `.cta-install` sets `font-family` on themselves (only their `::before`) — this is the specific bug Task 8 hit and fixed; don't reintroduce it here.
+
+Open in browser: hero's install row now reads `$ curl -fsSL ...` with the same green `$` prompt and sharp corners as the CTA section's row further down the page — both install rows should now look identical in treatment.
+
+**Step 3: Commit**
+
+```bash
+git add docs/index.html
+git commit -m "feat(website): style hero install row as a terminal prompt to match CTA"
+```
+
+---
+
 ### Task 12: Accessibility & contrast verification, final QA
 
 **Files:**
