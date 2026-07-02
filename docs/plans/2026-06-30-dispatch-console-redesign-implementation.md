@@ -847,6 +847,198 @@ git commit -m "fix(website): adjust console palette for WCAG AA contrast"
 
 ---
 
+### Task 15: Restore the macOS-dropdown hero mockup, re-skinned in the console palette
+
+**Why this exists:** After using the site for a bit, the user decided the live channel-log panel (Task 5's signature element) reads as thinner/less crafted than the original macOS-dropdown mockup it replaced — a real "screenshot of an app" (title bar, floating window, drop shadow) beats a bare bordered text box. Separately, the channel-log had an actual bug: every line showed `00:00` because the timestamp trick never accumulated a full minute. Rather than patch the channel-log, revert to the original mockup's structure and re-skin it in the current console palette (it previously only worked because of the `--mk-*` light/dark token system, which no longer exists — Task 12 certified zero `--mk-*` references remain, so this restoration must NOT reintroduce that token family; every color resolves directly to the 7 existing console tokens).
+
+This is a deliberate, disclosed exception to two of this project's own conventions: rounded corners (16px outer card, 12px dropdown corner — a macOS window is inherently rounded; sharp equipment-housing corners would defeat the "real app" illusion) and drop shadows (the design doc says "no soft shadows... throughout," but a floating window without a shadow doesn't read as floating). Every other panel on the page keeps the sharp/flat treatment — this is the one deliberate exception, because it's specifically impersonating desktop window chrome.
+
+**Files:**
+- Modify: `docs/index.html` (`.hero-right` markup, remove `.log-*` CSS/JS, add back `.hero-card`/`.mb-*`/`.mb-dropdown`/`.dd-top`/`.dd-group`/`.dd-log`/`.dd-action` CSS, restore the demo-loop `<script>`, fix the `@media (max-width: 820px)` mobile override)
+
+**Step 1: Remove the channel-log implementation**
+
+Delete entirely:
+- The `.log-panel`/`.log-head`/`.log-live`/`.log-body`/`.log-line`/`.log-line .ts`/`.log-line .who`/`.log-line .who.amber`/`.log-line .who.green`/`.log-cursor` CSS rules and `@keyframes logIn`/`@keyframes blink`.
+- The `<div class="log-panel panel">...</div>` markup inside `.hero-right`.
+- The "Channel log" `<script>` block (`LOG_LINES`, `pushLogLine`, the `setInterval(...2800)` loop).
+- The mobile override `.log-panel { height: 280px; }` inside `@media (max-width: 820px)`.
+
+**Step 2: Add the mockup CSS, re-skinned**
+
+```css
+.hero-card {
+  width: 100%; max-width: clamp(280px, 36vw, 460px); border-radius: 16px;
+  background: var(--panel); overflow: hidden; display: flex; flex-direction: column;
+  box-shadow: -4px 8px 32px rgba(0,0,0,0.6);
+}
+
+/* macOS mockup */
+.mb-strip {
+  height: 27px; background: var(--line); border-bottom: 1px solid var(--console);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 12px; user-select: none; flex-shrink: 0;
+}
+.mb-left { display: flex; gap: 12px; }
+.mb-left span { font-size: 0.69rem; color: var(--ink-dim); }
+.mb-left span:first-child { font-weight: 600; color: var(--ink); }
+.mb-right { display: flex; gap: 12px; align-items: center; }
+.mb-time { font-size: 0.67rem; color: var(--ink-dim); }
+.mb-icon {
+  display: flex; align-items: center; gap: 4px;
+  background: rgba(57,255,122,0.1); border: 1px solid rgba(57,255,122,0.25);
+  border-radius: 4px; padding: 2px 7px; font-size: 0.65rem; font-weight: 500; color: var(--phosphor);
+}
+.mb-pulse { width: 5px; height: 5px; border-radius: 50%; background: var(--amber); flex-shrink: 0; animation: mbpulse 2s ease-in-out infinite; }
+@keyframes mbpulse {
+  0%,100% { opacity:1; box-shadow: 0 0 0 0 rgba(255,176,0,0.4); }
+  50%      { opacity:0.6; box-shadow: 0 0 0 3px rgba(255,176,0,0); }
+}
+.mb-desktop {
+  flex: 1; min-height: 300px; background: var(--console);
+  display: flex; justify-content: flex-end; align-items: flex-start;
+  position: relative;
+}
+.mb-desktop::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 25% 65%, rgba(57,255,122,0.05) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 20%, rgba(255,176,0,0.04) 0%, transparent 50%);
+}
+.mb-dropdown {
+  width: 248px; z-index: 1; background: var(--panel);
+  border-left: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  border-bottom-left-radius: 12px; box-shadow: -4px 8px 32px rgba(0,0,0,0.5); overflow: hidden;
+}
+.dd-top { padding: 9px 13px 8px; border-bottom: 1px solid var(--line); }
+.dd-top-title { font-family: var(--mono); font-size: 0.77rem; font-weight: 600; color: var(--ink); }
+.dd-top-sub   { font-size: 0.65rem; color: var(--ink-dim); margin-top: 1px; }
+.dd-group { padding: 4px 0; border-bottom: 1px solid var(--line); }
+.dd-group-label { padding: 5px 13px 3px; font-family: var(--mono); font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.7px; color: var(--ink-dim); }
+.dd-row { display: flex; align-items: center; gap: 8px; padding: 5px 13px; transition: background 0.25s; }
+.dd-row.hi { background: rgba(255,176,0,0.06); }
+.dd-log { display: flex; gap: 6px; padding: 3px 13px; font-size: 0.65rem; color: var(--ink-dim); }
+.dd-log .who { flex-shrink: 0; font-weight: 500; }
+.dd-log .who.w { color: var(--amber); }
+.dd-action { padding: 5px 13px; font-size: 0.73rem; color: var(--ink-dim); cursor: default; transition: background 0.1s, color 0.3s; }
+.dd-action:hover { background: var(--line); color: var(--ink); }
+```
+
+**Do NOT redefine** `.dd-dot`/`.dd-dot.w`/`.dd-dot.a`/`.dd-info`/`.dd-name`/`.dd-state`/`.dd-state.w`/`.dd-tag` — these already exist (added back in Task 7 for the Features section's `.agent-panel`, already using the correct console tokens) and the restored dropdown markup reuses them as-is. Adding duplicate rules for these would be a real defect, not just redundant — check with grep before writing anything for these selectors.
+
+**Step 3: Restore the markup**
+
+Replace `.hero-right`'s contents (currently the `.log-panel` block) with:
+
+```html
+<div class="hero-right">
+  <div class="hero-card">
+    <div class="mb-strip">
+      <div class="mb-left">
+        <span>&#63743;</span><span>File</span><span>Edit</span><span>View</span>
+      </div>
+      <div class="mb-right">
+        <span class="mb-time">Sat 28 Jun &nbsp;11:42</span>
+        <div class="mb-icon">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M9 13C11.21 13 13 11.21 13 9S11.21 5 9 5 5 6.79 5 9 6.79 13 9 13M9 15C6.33 15 1 16.34 1 19V21H17V19C17 16.34 11.67 15 9 15M16.76 5.36L15.35 6.78C16.37 7.5 17 8.67 17 10S16.37 12.5 15.35 13.22L16.76 14.64C18.18 13.61 19 12.05 19 10S18.18 6.39 16.76 5.36M20.07 2L18.66 3.41C20.64 4.92 22 7.31 22 10S20.64 15.08 18.66 16.59L20.07 18C22.47 16.18 24 13.27 24 10S22.47 3.82 20.07 2Z"/></svg>
+          <div class="mb-pulse"></div>
+        </div>
+      </div>
+    </div>
+    <div class="mb-desktop">
+      <div class="mb-dropdown">
+        <div class="dd-top">
+          <div class="dd-top-title">Callout</div>
+          <div class="dd-top-sub" id="ddSub">2 agents · 1 waiting for you</div>
+        </div>
+        <div class="dd-group">
+          <div class="dd-group-label">Agents</div>
+          <div class="dd-row hi" id="agent0">
+            <div class="dd-dot w"></div>
+            <div class="dd-info"><div class="dd-name">auth-refactor</div><div class="dd-state w">waiting for response</div></div>
+            <span class="dd-tag">ASK</span>
+          </div>
+          <div class="dd-row" id="agent1">
+            <div class="dd-dot a"></div>
+            <div class="dd-info"><div class="dd-name">test-runner</div><div class="dd-state">running integration tests</div></div>
+            <span class="dd-tag" style="visibility:hidden">ASK</span>
+          </div>
+        </div>
+        <div class="dd-group">
+          <div class="dd-group-label">Recent</div>
+          <div class="dd-log"><span class="who w">auth-refactor</span><span>"Should I delete generated files?"</span></div>
+          <div class="dd-log"><span class="who">test-runner</span><span>Build finished, 3 tests failed</span></div>
+          <div class="dd-log"><span class="who">test-runner</span><span>Starting integration tests</span></div>
+        </div>
+        <div class="dd-group" style="border-bottom:none">
+          <div class="dd-action">Settings&hellip;</div>
+          <div class="dd-action">Quit Callout</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+**Step 4: Restore the demo-loop script**
+
+Add back, in place of the deleted channel-log script:
+
+```js
+// Demo loop
+const states = [
+  { sub:'2 agents · 1 waiting for you', a0:{dot:'w',name:'auth-refactor',state:'waiting for response',sc:'w',tag:true,hi:true},   a1:{dot:'a',name:'test-runner',state:'running integration tests',sc:'',tag:false,hi:false} },
+  { sub:'2 agents · all running',        a0:{dot:'a',name:'auth-refactor',state:'continuing refactor',sc:'',tag:false,hi:false},  a1:{dot:'a',name:'test-runner',state:'all tests passed',sc:'',tag:false,hi:false} },
+  { sub:'2 agents · 1 waiting for you', a0:{dot:'a',name:'auth-refactor',state:'rewriting auth module',sc:'',tag:false,hi:false}, a1:{dot:'w',name:'test-runner',state:'waiting for response',sc:'w',tag:true,hi:true} },
+];
+function setAgent(el, s) {
+  el.className = 'dd-row' + (s.hi ? ' hi' : '');
+  el.querySelector('.dd-dot').className = 'dd-dot ' + s.dot;
+  el.querySelector('.dd-name').textContent = s.name;
+  const st = el.querySelector('.dd-state'); st.textContent = s.state; st.className = 'dd-state' + (s.sc ? ' '+s.sc : '');
+  el.querySelector('.dd-tag').style.visibility = s.tag ? 'visible' : 'hidden';
+}
+let idx = 0;
+setInterval(() => {
+  idx = (idx + 1) % states.length;
+  const s = states[idx];
+  document.getElementById('ddSub').textContent = s.sub;
+  setAgent(document.getElementById('agent0'), s.a0);
+  setAgent(document.getElementById('agent1'), s.a1);
+  document.querySelector('.mb-pulse').style.background = (s.a0.dot==='w'||s.a1.dot==='w') ? 'var(--amber)' : 'var(--phosphor)';
+}, 4000);
+```
+
+Note: this reuses `var(--amber)`/`var(--phosphor)` in place of the old `var(--waiting)`/`var(--active)` tokens, which no longer exist.
+
+**Step 5: Restore the mobile override**
+
+Inside `@media (max-width: 820px)`, replace the removed `.log-panel { height: 280px; }` with the original pair:
+```css
+.hero-card { max-width: 100%; }
+.mb-desktop { min-height: 220px; }
+```
+
+**Step 6: Verify**
+
+Run: `grep -n "log-panel\|log-head\|log-body\|log-line\|logIn\|blink\|LOG_LINES\|pushLogLine\|logIdx" docs/index.html` — expected no output (channel-log fully removed).
+
+Run: `grep -n "\.dd-dot \{\|\.dd-info \{\|\.dd-name \{\|\.dd-state \{\|\.dd-tag \{" docs/index.html` — expected exactly one definition of each (confirm no duplicates were introduced by this task; these were already defined by Task 7 and must not be redeclared).
+
+Run: `grep -n "mk-" docs/index.html` — expected no output (the restoration must not reintroduce any `--mk-*` token).
+
+Run: `python3 -c "import html.parser; p=html.parser.HTMLParser(); p.feed(open('docs/index.html').read()); print('parsed ok')"`
+
+Read the diff and reason through it: hero-card should render as a rounded floating window with a menu-strip top bar, a dropdown-style panel showing agent rows and a recent-activity log, cycling through 3 states every 4s via the restored demo loop.
+
+**Step 7: Commit**
+
+```bash
+git add docs/index.html
+git commit -m "revert(website): restore macOS-dropdown hero mockup, re-skinned for console palette"
+```
+
+---
+
 ## After this plan
 
 Once all 12 tasks are committed on `website-review`, use superpowers:finishing-a-development-branch to decide how to land it (PR vs. direct merge) — don't merge to `main` without the user reviewing the rendered page first, since this is a full visual redesign, not a mechanical fix.
