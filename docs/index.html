@@ -176,18 +176,60 @@ nav {
   display: flex; align-items: center; justify-content: center;
   opacity: 0; animation: fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) 0.24s forwards;
 }
-.log-panel { width: 100%; max-width: clamp(280px, 36vw, 480px); display: flex; flex-direction: column; height: 360px; }
-.log-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 0.7rem; letter-spacing: 1px; color: var(--ink-dim); flex-shrink: 0; }
-.log-live { display: flex; align-items: center; gap: 6px; color: var(--phosphor); }
-.log-body { flex: 1; overflow: hidden; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; font-family: var(--mono); font-size: 0.78rem; }
-.log-line { display: flex; gap: 8px; opacity: 0; animation: logIn 0.4s ease forwards; }
-.log-line .ts { color: var(--ink-dim); flex-shrink: 0; }
-.log-line .who { flex-shrink: 0; font-weight: 700; }
-.log-line .who.amber { color: var(--amber); }
-.log-line .who.green { color: var(--phosphor); }
-.log-cursor { display: inline-block; width: 7px; height: 14px; background: var(--phosphor); animation: blink 1s step-end infinite; }
-@keyframes logIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes blink { 50% { opacity: 0; } }
+.hero-card {
+  width: 100%; max-width: clamp(280px, 36vw, 460px); border-radius: 16px;
+  background: var(--panel); overflow: hidden; display: flex; flex-direction: column;
+  box-shadow: -4px 8px 32px rgba(0,0,0,0.6);
+}
+
+/* macOS mockup */
+.mb-strip {
+  height: 27px; background: var(--line); border-bottom: 1px solid var(--console);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 12px; user-select: none; flex-shrink: 0;
+}
+.mb-left { display: flex; gap: 12px; }
+.mb-left span { font-size: 0.69rem; color: var(--ink-dim); }
+.mb-left span:first-child { font-weight: 600; color: var(--ink); }
+.mb-right { display: flex; gap: 12px; align-items: center; }
+.mb-time { font-size: 0.67rem; color: var(--ink-dim); }
+.mb-icon {
+  display: flex; align-items: center; gap: 4px;
+  background: rgba(57,255,122,0.1); border: 1px solid rgba(57,255,122,0.25);
+  border-radius: 4px; padding: 2px 7px; font-size: 0.65rem; font-weight: 500; color: var(--phosphor);
+}
+.mb-pulse { width: 5px; height: 5px; border-radius: 50%; background: var(--amber); flex-shrink: 0; animation: mbpulse 2s ease-in-out infinite; }
+@keyframes mbpulse {
+  0%,100% { opacity:1; box-shadow: 0 0 0 0 rgba(255,176,0,0.4); }
+  50%      { opacity:0.6; box-shadow: 0 0 0 3px rgba(255,176,0,0); }
+}
+.mb-desktop {
+  flex: 1; min-height: 300px; background: var(--console);
+  display: flex; justify-content: flex-end; align-items: flex-start;
+  position: relative;
+}
+.mb-desktop::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 25% 65%, rgba(57,255,122,0.05) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 20%, rgba(255,176,0,0.04) 0%, transparent 50%);
+}
+.mb-dropdown {
+  width: 248px; z-index: 1; background: var(--panel);
+  border-left: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  border-bottom-left-radius: 12px; box-shadow: -4px 8px 32px rgba(0,0,0,0.5); overflow: hidden;
+}
+.dd-top { padding: 9px 13px 8px; border-bottom: 1px solid var(--line); }
+.dd-top-title { font-family: var(--mono); font-size: 0.77rem; font-weight: 600; color: var(--ink); }
+.dd-top-sub   { font-size: 0.65rem; color: var(--ink-dim); margin-top: 1px; }
+.dd-group { padding: 4px 0; border-bottom: 1px solid var(--line); }
+.dd-group-label { padding: 5px 13px 3px; font-family: var(--mono); font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.7px; color: var(--ink-dim); }
+.dd-row { display: flex; align-items: center; gap: 8px; padding: 5px 13px; transition: background 0.25s; }
+.dd-row.hi { background: rgba(255,176,0,0.06); }
+.dd-log { display: flex; gap: 6px; padding: 3px 13px; font-size: 0.65rem; color: var(--ink-dim); }
+.dd-log .who { flex-shrink: 0; font-weight: 500; }
+.dd-log .who.w { color: var(--amber); }
+.dd-action { padding: 5px 13px; font-size: 0.73rem; color: var(--ink-dim); cursor: default; transition: background 0.1s, color 0.3s; }
+.dd-action:hover { background: var(--line); color: var(--ink); }
 
 /* Shared with Features section's .agent-panel mockup (Task 7) */
 .dd-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; transition: background 0.3s; }
@@ -404,7 +446,8 @@ footer { border-top: 1px solid var(--line); padding: 4vh 14vw; display: flex; ju
   .cta-section .section-sub { text-align: left; margin-left: 0; max-width: 90vw; }
   .cta-install { width: 100%; }
   .section-sub { max-width: 90vw; }
-  .log-panel { height: 280px; }
+  .hero-card { max-width: 100%; }
+  .mb-desktop { min-height: 220px; }
   .nav-name { font-size: 0.85rem; }
 }
 </style>
@@ -449,12 +492,50 @@ footer { border-top: 1px solid var(--line); padding: 4vh 14vw; display: flex; ju
   </div>
 
   <div class="hero-right">
-    <div class="log-panel panel">
-      <div class="log-head">
-        <span class="log-title">CHANNEL LOG</span>
-        <span class="log-live"><span class="nav-led"></span> LIVE</span>
+    <div class="hero-card">
+      <div class="mb-strip">
+        <div class="mb-left">
+          <span>&#63743;</span><span>File</span><span>Edit</span><span>View</span>
+        </div>
+        <div class="mb-right">
+          <span class="mb-time">Sat 28 Jun &nbsp;11:42</span>
+          <div class="mb-icon">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M9 13C11.21 13 13 11.21 13 9S11.21 5 9 5 5 6.79 5 9 6.79 13 9 13M9 15C6.33 15 1 16.34 1 19V21H17V19C17 16.34 11.67 15 9 15M16.76 5.36L15.35 6.78C16.37 7.5 17 8.67 17 10S16.37 12.5 15.35 13.22L16.76 14.64C18.18 13.61 19 12.05 19 10S18.18 6.39 16.76 5.36M20.07 2L18.66 3.41C20.64 4.92 22 7.31 22 10S20.64 15.08 18.66 16.59L20.07 18C22.47 16.18 24 13.27 24 10S22.47 3.82 20.07 2Z"/></svg>
+            <div class="mb-pulse"></div>
+          </div>
+        </div>
       </div>
-      <div class="log-body" id="logBody"></div>
+      <div class="mb-desktop">
+        <div class="mb-dropdown">
+          <div class="dd-top">
+            <div class="dd-top-title">Callout</div>
+            <div class="dd-top-sub" id="ddSub">2 agents · 1 waiting for you</div>
+          </div>
+          <div class="dd-group">
+            <div class="dd-group-label">Agents</div>
+            <div class="dd-row hi" id="agent0">
+              <div class="dd-dot w"></div>
+              <div class="dd-info"><div class="dd-name">auth-refactor</div><div class="dd-state w">waiting for response</div></div>
+              <span class="dd-tag">ASK</span>
+            </div>
+            <div class="dd-row" id="agent1">
+              <div class="dd-dot a"></div>
+              <div class="dd-info"><div class="dd-name">test-runner</div><div class="dd-state">running integration tests</div></div>
+              <span class="dd-tag" style="visibility:hidden">ASK</span>
+            </div>
+          </div>
+          <div class="dd-group">
+            <div class="dd-group-label">Recent</div>
+            <div class="dd-log"><span class="who w">auth-refactor</span><span>"Should I delete generated files?"</span></div>
+            <div class="dd-log"><span class="who">test-runner</span><span>Build finished, 3 tests failed</span></div>
+            <div class="dd-log"><span class="who">test-runner</span><span>Starting integration tests</span></div>
+          </div>
+          <div class="dd-group" style="border-bottom:none">
+            <div class="dd-action">Settings&hellip;</div>
+            <div class="dd-action">Quit Callout</div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -656,32 +737,28 @@ if (steps.length && window.innerWidth > 820) {
   steps.forEach(s => s.classList.add('active'));
 }
 
-// Channel log
-const LOG_LINES = [
-  { who: 'AUTH-REFACTOR', cls: 'amber', text: 'should I delete the generated files?' },
-  { who: 'TEST-RUNNER',   cls: 'green', text: 'starting integration tests' },
-  { who: 'YOU',           cls: 'green', text: '"keep them"' },
-  { who: 'TEST-RUNNER',   cls: 'green', text: 'build finished, 3 tests failed' },
-  { who: 'AUTH-REFACTOR', cls: 'green', text: 'continuing refactor' },
-  { who: 'DOC-WRITER',    cls: 'amber', text: 'generate API docs from this branch?' },
+// Demo loop
+const states = [
+  { sub:'2 agents · 1 waiting for you', a0:{dot:'w',name:'auth-refactor',state:'waiting for response',sc:'w',tag:true,hi:true},   a1:{dot:'a',name:'test-runner',state:'running integration tests',sc:'',tag:false,hi:false} },
+  { sub:'2 agents · all running',        a0:{dot:'a',name:'auth-refactor',state:'continuing refactor',sc:'',tag:false,hi:false},  a1:{dot:'a',name:'test-runner',state:'all tests passed',sc:'',tag:false,hi:false} },
+  { sub:'2 agents · 1 waiting for you', a0:{dot:'a',name:'auth-refactor',state:'rewriting auth module',sc:'',tag:false,hi:false}, a1:{dot:'w',name:'test-runner',state:'waiting for response',sc:'w',tag:true,hi:true} },
 ];
-const logBody = document.getElementById('logBody');
-let logIdx = 0;
-function pushLogLine() {
-  const entry = LOG_LINES[logIdx % LOG_LINES.length];
-  logIdx++;
-  const line = document.createElement('div');
-  line.className = 'log-line';
-  const time = new Date(0, 0, 0, 0, 0, logIdx * 7).toTimeString().slice(0, 5);
-  line.innerHTML = `<span class="ts">${time}</span><span class="who ${entry.cls}">${entry.who}</span><span>${entry.text}</span>`;
-  logBody.appendChild(line);
-  while (logBody.children.length > 6) logBody.removeChild(logBody.firstChild);
+function setAgent(el, s) {
+  el.className = 'dd-row' + (s.hi ? ' hi' : '');
+  el.querySelector('.dd-dot').className = 'dd-dot ' + s.dot;
+  el.querySelector('.dd-name').textContent = s.name;
+  const st = el.querySelector('.dd-state'); st.textContent = s.state; st.className = 'dd-state' + (s.sc ? ' '+s.sc : '');
+  el.querySelector('.dd-tag').style.visibility = s.tag ? 'visible' : 'hidden';
 }
-for (let i = 0; i < 5; i++) pushLogLine();
-const cursor = document.createElement('span');
-cursor.className = 'log-cursor';
-logBody.appendChild(cursor);
-setInterval(() => { cursor.remove(); pushLogLine(); logBody.appendChild(cursor); }, 2800);
+let idx = 0;
+setInterval(() => {
+  idx = (idx + 1) % states.length;
+  const s = states[idx];
+  document.getElementById('ddSub').textContent = s.sub;
+  setAgent(document.getElementById('agent0'), s.a0);
+  setAgent(document.getElementById('agent1'), s.a1);
+  document.querySelector('.mb-pulse').style.background = (s.a0.dot==='w'||s.a1.dot==='w') ? 'var(--amber)' : 'var(--phosphor)';
+}, 4000);
 </script>
 </body>
 </html>
