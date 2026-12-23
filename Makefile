@@ -1,4 +1,4 @@
-.PHONY: run test lint fmt check clean
+.PHONY: run test lint fmt check clean sweep
 
 run:
 	cargo run
@@ -16,3 +16,6 @@ check: fmt lint test
 
 clean:
 	cargo clean
+
+sweep:
+	cargo sweep --time 14 .

@@ -125,14 +125,43 @@ terms = ["Claude", "tokio", "kubectl"]  # biases Whisper toward these spellings
 "Cloud" = "Claude"  # hard find-and-replace after transcription
 ```
 
+## Claude Code hooks
+
+Callout can replace Claude Code's keyboard permission prompts and turn-end
+notifications with voice. Add to `.claude/settings.json`:
+
+```json
+{
+  "hooks": {
+    "SessionStart": [{ "hooks": [{ "type": "command", "command": "callout hook session-start" }] }],
+    "Stop":         [{ "hooks": [{ "type": "command", "command": "callout hook stop" }] }],
+    "PreToolUse":   [{ "matcher": "Bash", "hooks": [{ "type": "command", "command": "callout hook pre-tool-use", "timeout": 130 }] }]
+  }
+}
+```
+
+- `session-start` registers the Claude Code session as an agent (cached in `~/.callout/sessions.json`).
+- `pre-tool-use` speaks a yes/no question for the pending tool call and blocks on your PTT answer. If Callout is unreachable it emits no decision at all, so Claude Code falls back to its normal keyboard prompt — never auto-approve.
+- `stop` speaks a short gist of the last assistant message when a turn ends.
+
+Scope `PreToolUse`'s `matcher` to whichever tools you want voice-gated — `Bash` above is a starting point, not a requirement.
+
 ## CLI
 
 ```
 callout                          start the daemon (default)
+callout install                  register as a macOS login item
+callout uninstall                remove from macOS login items
+callout logs [-n <count>]        print the most recent log lines (default 100)
 callout model download [size]    download a Whisper model  (tiny/base/small)
 callout model list               list downloaded models
 callout voices list              list available TTS voices
 callout voices set <name>        set the active TTS voice
 callout voices download          open System Settings to download more voices
 callout ptt-test                 print the configured push-to-talk hotkey
+callout notify <message>         send a one-off spoken notification
+callout ask <question> [--choice key:label]...
+                                  ask a question, wait for a PTT answer
+callout hook <session-start|pre-tool-use|stop>
+                                  Claude Code hook entry points (reads hook JSON from stdin)
 ```
